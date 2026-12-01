@@ -24,5 +24,5 @@
   else await update();return structuredClone(state);
  };
  const theme=read('-theme','dark');document.documentElement.dataset.theme=theme==='light'?'light':'dark';const b=document.querySelector('#webTheme');const label=()=>b.textContent=document.documentElement.dataset.theme==='light'?'☀ 라이트 모드':'☾ 다크 모드';label();b.onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';save('-theme',document.documentElement.dataset.theme);label()};
- window.addEventListener('storage',e=>{if(e.key===PREFIX+'-favorites'){const v=read('-favorites',[]);favorites=Array.isArray(v)?v.filter(k=>keys.has(k)):[];window.renderMarketCosts();}});
+ window.addEventListener('storage',e=>{if(e.key===PREFIX+'-favorites'){const v=read('-favorites',[]);favorites=Array.isArray(v)?v.filter(k=>keys.has(k)):[];if(document.querySelector('#marketCostPage'))window.renderMarketCosts();}});
 })();
