@@ -15,3 +15,15 @@
 #barterWiki .bw-row>.bw-item{justify-content:center;padding-left:12px;padding-right:12px;text-align:left}
 #barterWiki .bw-row>.bw-item>span{text-align:left}
 @media(max-width:760px){#barterWiki .bw-row>.bw-item{padding-left:7px;padding-right:7px}}
+/* Restock cycle belongs to the shop tab; each exchange has its own limit. */
+#barterWiki .bw-card{--bw-gutter:26px;--bw-label-gutter:14px;--bw-star-width:24px;--bw-track-gap:10px;--bw-exchange-width:66px;--bw-limit-width:118px}
+#barterWiki .bw-cols,#barterWiki .bw-row{grid-template-columns:var(--bw-star-width) minmax(0,1fr) var(--bw-exchange-width) minmax(0,1fr) var(--bw-limit-width);column-gap:var(--bw-track-gap)}
+#barterWiki .bw-cols{margin-left:var(--bw-label-gutter);margin-right:var(--bw-label-gutter);padding:10px calc(var(--bw-gutter) - var(--bw-label-gutter));text-align:center}
+#barterWiki .bw-cols span:first-child{grid-column:2}#barterWiki .bw-cols span:nth-child(2){grid-column:4}#barterWiki .bw-cols span:last-child{grid-column:5}
+#barterWiki .bw-row{margin-left:var(--bw-gutter);margin-right:var(--bw-gutter);min-height:76px;padding-top:17px;padding-bottom:17px}
+#barterWiki .bw-row>.bw-star{height:24px;line-height:1;display:flex;align-items:center;justify-content:center;align-self:center;padding:0;transform:translateY(-2px)}
+#barterWiki .bw-limit{text-align:center;font-size:11px;line-height:1.7;color:var(--muted);padding:0 6px}#barterWiki .bw-limit.server{color:var(--gold)}
+#barterWiki .bw-shop-title{display:flex;align-items:center;gap:10px;min-width:0}#barterWiki .bw-cycle{white-space:nowrap;font-size:10px;line-height:1;border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:var(--pale);color:var(--muted)}#barterWiki .bw-cycle.weekly{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+#barterWiki .bw-card header{padding-left:20px;padding-right:26px}#barterWiki .bw-heading{justify-content:space-between;gap:12px}
+#barterWiki .bw-periods{display:flex;justify-content:flex-end;gap:7px;margin:18px 0}#barterWiki .bw-heading .bw-periods{margin:0}#barterWiki .bw-periods button{font-size:11px;padding:7px 15px;border-radius:20px;color:var(--muted)}#barterWiki .bw-periods button.selected{background:var(--gold);border-color:var(--gold);color:var(--paper)}
+@media(max-width:760px){#barterWiki .bw-card{--bw-gutter:14px;--bw-label-gutter:6px;--bw-star-width:20px;--bw-track-gap:4px;--bw-exchange-width:24px;--bw-limit-width:64px}#barterWiki .bw-row>.bw-item{padding-left:3px;padding-right:3px}#barterWiki .bw-cols{font-size:9px}#barterWiki .bw-limit{font-size:10px;padding:0 2px}#barterWiki .bw-item img{width:22px;height:22px}#barterWiki .bw-shop-title{flex-wrap:wrap;gap:8px}#barterWiki .bw-periods button{padding:7px 11px}}
