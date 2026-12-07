@@ -52,3 +52,14 @@
 #barterWiki .bw-prep-direct-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;margin:0 16px;border-top:1px solid var(--line)}#barterWiki .bw-prep-empty{font-size:12px;color:var(--muted);line-height:1.8;padding:10px 16px 20px;margin:0}#barterWiki .bw-prep-footnote{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.8;margin:8px 0 0}
 @media(max-width:1000px){#barterWiki .bw-preparation{display:block}#barterWiki .bw-prep-results-grid{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:16px}#barterWiki .bw-prep-results-grid>div,#barterWiki .bw-prep-totals{grid-row:auto;grid-column:auto}}
 @media(max-width:650px){#barterWiki .bw-preparation{padding:15px}#barterWiki .bw-prep-results-grid{display:block}#barterWiki .bw-favorite-tools{gap:8px}#barterWiki .bw-heading{flex-wrap:wrap}#barterWiki .bw-prep-labels,#barterWiki .bw-prep-selection{grid-template-columns:16px minmax(0,1fr) 88px;gap:7px;margin:0 12px}#barterWiki .bw-prep-labels>span:last-child{display:none}#barterWiki .bw-prep-cap{grid-column:2/-1;margin-top:0!important;text-align:left}#barterWiki .bw-prep-heading{align-items:flex-start}#barterWiki .bw-prep-heading h2{font-size:16px}#barterWiki .bw-prep-totals{margin-bottom:16px}#barterWiki .bw-prep-block-title{padding:13px 12px;flex-wrap:wrap}#barterWiki .bw-prep-recipe{margin:0 12px}#barterWiki .bw-prep-recipe summary .bw-item{font-size:11px}#barterWiki .bw-prep-direct-row{flex-wrap:wrap}}
+
+/* Keep native number fields centered despite shared form input spacing. */
+#barterWiki .bw-prep-stepper input{margin:0;height:100%;min-height:0;box-sizing:border-box;padding:0;line-height:normal;align-self:stretch}
+#barterWiki .bw-prep-stepper button{height:100%;display:flex;align-items:center;justify-content:center;margin:0;line-height:1}
+#barterWiki .bw-prep-heading>div{align-items:center;flex-wrap:wrap}
+#barterWiki .bw-prep-characters{display:flex;align-items:center;gap:8px;font-size:11px;white-space:nowrap;margin:0 4px 0 0}
+#barterWiki .bw-prep-characters input{width:48px;height:33px;min-height:0;margin:0;padding:0 5px;box-sizing:border-box;text-align:center;font-size:12px;line-height:normal}
+#barterWiki .bw-prep-chevron{width:16px;height:16px;vertical-align:middle;flex-shrink:0;transition:transform .15s ease}
+#barterWiki .bw-prep-chevron.is-closed{transform:rotate(180deg)}
+#barterWiki [data-prep-action=toggle]{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#barterWiki [data-prep-action=toggle] .bw-prep-chevron{margin-left:0}
