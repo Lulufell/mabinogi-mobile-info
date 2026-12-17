@@ -4,7 +4,7 @@
  function read(key,fallback){try{return JSON.parse(localStorage.getItem(PREFIX+key))??fallback}catch{return fallback}}
  function save(key,value){try{localStorage.setItem(PREFIX+key,JSON.stringify(value))}catch{const n=document.querySelector('#marketStatus');if(n)n.textContent='브라우저 저장 공간을 사용할 수 없어 설정이 이번 접속에만 유지됩니다.'}}
  const preferences={series:'해연',category:'무기',sale:false,exclude:false,personalAPI:false};const stored=read('-preferences',{});
- if(['즐겨찾기','잔영','해연','드래케인'].includes(stored.series))preferences.series=stored.series;if(['전체','무기','방어구','장신구'].includes(stored.category))preferences.category=stored.category;for(const k of ['sale','exclude'])if(typeof stored[k]==='boolean')preferences[k]=stored[k];
+ if(['즐겨찾기','잔영','해연','서리','혹한','드래케인'].includes(stored.series))preferences.series=stored.series;if(['전체','무기','방어구','장신구'].includes(stored.category))preferences.category=stored.category;for(const k of ['sale','exclude'])if(typeof stored[k]==='boolean')preferences[k]=stored[k];
  let favorites=read('-favorites',[]);const keys=new Set(window.webRecipes.map(r=>r.series+'|'+r.name));favorites=Array.isArray(favorites)?[...new Set(favorites.filter(k=>keys.has(k)))]:[];
  window.webFavorites=()=>favorites.slice();window.webToggleFavorite=key=>{favorites=favorites.includes(key)?favorites.filter(k=>k!==key):[...favorites,key];save('-favorites',favorites)};
  const state={recipes:window.webRecipes,preferences,prices:[],updatedAt:0,nextRefresh:0,source:'server',busy:false,hasKey:true,error:''};let flight=null;
