@@ -16,6 +16,8 @@
  const armorSort=(a,b)=>armorRank(a)-armorRank(b)||rank(a.name,slotRank)-rank(b.name,slotRank)||a.name.localeCompare(b.name,'ko');
  const icon=n=>window.marketIcons?.[n]?`<img class="market-item-icon" src="${esc(window.marketIcons[n])}" alt="" loading="lazy">`:'';
  const job=r=>r.job||display.weaponJobs[clean(r.name).replace(/^(잔영|해연|서리|혹한)의 /,'')]||'';
+ const jobRank=new Map('전사 대검전사 검술사 기사 궁수 석궁사수 장궁병 마법사 화염술사 빙결술사 전격술사 힐러 사제 수도사 암흑술사 음유시인 댄서 악사 도적 격투가 듀얼블레이드'.split(' ').map((name,i)=>[name,i]));
+ const weaponSort=(a,b)=>(jobRank.get(job(a))??999)-(jobRank.get(job(b))??999);
  const armorSlot=r=>kind(r)==='방어구'?(display.armorOrder.slots.find(slot=>clean(r.name).endsWith(' '+slot))||''):'';
  const categoryDetail=r=>kind(r)==='무기'?job(r):armorSlot(r);
 
@@ -24,7 +26,7 @@
   const pref=state.preferences, prices=Object.fromEntries(state.prices.map(p=>[p.name,p.is_sold_out||p.total_count===0?null:p.min_price]));
   const available=['무기','방어구','장신구'].filter(c=>state.recipes.some(r=>scope(r)&&(c==='전체'||kind(r)===c)));if(pref.series==='즐겨찾기')available.unshift('전체');if(!available.includes(pref.category))pref.category=available[0]||'무기';
   const recipes=state.recipes.filter(r=>scope(r)&&(pref.category==='전체'||kind(r)===pref.category)&&(clean(r.name)+' '+kind(r)+' '+categoryDetail(r)).toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
-  if(pref.series==='즐겨찾기'){const order=window.webFavorites();recipes.sort((a,b)=>order.indexOf(favoriteKey(a))-order.indexOf(favoriteKey(b)));}else if(pref.category==='방어구')recipes.sort(armorSort);
+  if(pref.series==='즐겨찾기'){const order=window.webFavorites();recipes.sort((a,b)=>order.indexOf(favoriteKey(a))-order.indexOf(favoriteKey(b)));}else if(pref.category==='방어구')recipes.sort(armorSort);else if(pref.category==='무기')recipes.sort(weaponSort);
   document.querySelector('#marketCategories').innerHTML=available.map(c=>`<button data-category="${c}" class="${pref.category===c?'selected':''}">${c}<small>${state.recipes.filter(r=>scope(r)&&(c==='전체'||kind(r)===c)).length}</small></button>`).join('');
   document.querySelectorAll('#marketCostPage [data-series]').forEach(b=>b.classList.toggle('selected',b.dataset.series===pref.series));
   document.querySelectorAll('#marketCostPage [data-option]').forEach(b=>b.setAttribute('aria-checked',String(pref[b.dataset.option])));
