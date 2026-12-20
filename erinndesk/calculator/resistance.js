@@ -50,7 +50,7 @@
   return path;
  }
  if(typeof module!=='undefined'&&module.exports){module.exports=cheapest;return}
- const slots=['무기','투구','상의','하의','장갑','신발','반지','목걸이'];
+ const slots=['무기','투구','상의','하의','장갑','신발','목걸이','반지'];
  const jobs='전사 대검전사 검술사 기사 궁수 석궁사수 장궁병 마법사 화염술사 빙결술사 전격술사 힐러 사제 수도사 암흑술사 음유시인 댄서 악사 도적 격투가 듀얼블레이드'.split(' ');
  const storageKey='erinn-web-calculator-v1-resistance';
  let saved={};
