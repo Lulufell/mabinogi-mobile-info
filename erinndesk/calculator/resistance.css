@@ -1,3 +1,8 @@
+#resist .page-head{margin-bottom:14px}
+#resist .chat-source{font-size:11px;line-height:1.8;margin-bottom:6px}
+#resist .chat-source a{text-decoration:underline;text-underline-offset:3px}
+#resist .mr-caution{font-size:13px;line-height:1.65;color:var(--red);margin:6px 0 22px;word-break:keep-all}
+#resist .mr-caution strong{margin-right:6px}
 #resist{--accent:#856024;--tint:#f9efdc}
 html[data-theme=dark] #resist{--accent:#e4c485;--tint:#332e24}
 #resist .mr-panel{border:1px solid var(--line);background:var(--white);padding:22px;border-radius:16px;min-width:0}

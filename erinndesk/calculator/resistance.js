@@ -52,7 +52,26 @@
  if(typeof module!=='undefined'&&module.exports){module.exports=cheapest;return}
  const slots=['무기','투구','상의','하의','장갑','신발','반지','목걸이'];
  const jobs='전사 대검전사 검술사 기사 궁수 석궁사수 장궁병 마법사 화염술사 빙결술사 전격술사 힐러 사제 수도사 암흑술사 음유시인 댄서 악사 도적 격투가 듀얼블레이드'.split(' ');
- let slot='투구',filter='',start='0',target='550',market={recipes:[],prices:[]},overrides={},serial=0;
+ const storageKey='erinn-web-calculator-v1-resistance';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{}
+ const values={};
+ for(const key of slots){
+  const pair=saved.values?.[key];
+  if(Array.isArray(pair)&&pair.length===2&&pair.every(n=>n===null||Number.isInteger(n)&&n>=0&&n<=(key==='무기'?1820:910)))values[key]=pair;
+ }
+ let slot=slots.includes(saved.slot)?saved.slot:'투구',filter='',start,target,market={recipes:[],prices:[]},overrides={},serial=0;
+ function restore(){
+  [start,target]=(values[slot]||[0,null]).map(n=>n===null?'':String(n));
+ }
+ restore();
+ function remember(){
+  const pair=[start,target].map(v=>v===''?null:Number(v));
+  if(!pair.every(n=>n===null||Number.isInteger(n)&&n>=0&&n<=(slot==='무기'?1820:910)))return;
+  values[slot]=pair;
+  try{localStorage.setItem(storageKey,JSON.stringify({slot,values}))}
+  catch{document.querySelector('#mr-save-error').hidden=false}
+ }
  const fmt=n=>n.toLocaleString('ko-KR'),clean=s=>s.replace(/ZZ$/,'');
  function classify(r){
   const name=clean(r.name),part=slots.slice(1,6).find(s=>name.endsWith(' '+s));
@@ -81,8 +100,10 @@
  window.renderResistance=()=>{
   const id=++serial;
   document.querySelector('#view').innerHTML=`<section id="resist"><div class="page-head"><div><h1>마도저항 계산기</h1><p class="muted">목표 마도저항까지 가장 저렴한 감정 순서를 확인하세요.</p></div></div>
+  <p class="hint chat-source"><strong>모비라이프 제공</strong> · 거래소 최저가를 기준으로 감정 비용을 비교합니다.<br><a href="https://open.mabimobi.life/docs" target="_blank" rel="noopener noreferrer">모비라이프 API 안내 ↗</a></p>
+  <p class="mr-caution"><strong>구매 전 확인</strong> API 상태에 따라 표시된 시세가 최신이 아닐 수 있습니다. 구매 전 게임 내 거래소에서 실제 가격과 매물 수량을 꼭 확인하세요.</p>
   <div class="mr-panel"><div class="mr-slots">${slots.map(s=>`<button data-slot="${s}">${s}</button>`).join('')}</div>
-  <div class="mr-fields"><label>사용할 장비<select id="mr-kind"></select></label><label>현재 마도저항<input type="number" min="0" id="mr-from" value="${start}"></label><label>목표 마도저항<input type="number" min="0" id="mr-to" value="${target}"></label></div></div>
+  <div class="mr-fields"><label>사용할 장비<select id="mr-kind"></select></label><label>현재 마도저항<input type="number" min="0" id="mr-from" value="${start}"></label><label>목표 마도저항<input type="number" min="0" id="mr-to" placeholder="목표 수치 입력" value="${target}"></label></div><div id="mr-save-error" role="status" hidden>입력값을 저장하지 못했습니다.</div></div>
   <div class="mr-grid"><section class="mr-panel"><div class="mr-head mr-quote"><h3>장비 가격</h3><div class="quote-tools"><span class="quote-info"><span id="mr-time"></span><span id="mr-status" role="status"></span></span><button id="mr-fetch" disabled>조회 중…</button></div></div><div id="mr-prices"></div><div class="mr-head"><small>개당 가격을 직접 수정할 수 있어요.</small><button id="mr-reset">시세로 복원</button></div></section>
   <section class="mr-panel" id="mr-result" aria-live="polite"></section></div>
   <p class="mr-note">최저가 기준으로 수량 제한 없이 계산합니다. 매물이 없는 계열은 가격을 직접 입력하면 포함됩니다.<br>무기의 마도저항은 다른 부위의 2배입니다. 각 장비로는 해당 계열의 상한까지만 올릴 수 있습니다.</p></section>`;
@@ -110,6 +131,7 @@
    result();
   }
   function setup(){
+   q('#mr-from').value=start;q('#mr-to').value=target;
    root.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.slot===slot));
    const kinds=slot==='무기'?jobs:slots.slice(1,6).includes(slot)?['중갑','경갑','천옷']:[];
    q('#mr-kind').innerHTML='<option value="">'+(kinds.length?'전체 최저가':slot)+'</option>'+kinds.map(s=>'<option>'+s+'</option>').join('');
@@ -137,7 +159,7 @@
   }
   root.onclick=e=>{
    const s=e.target.dataset.slot;
-   if(s&&s!==slot){slot=s;filter='';overrides={};setup()}
+   if(s&&s!==slot){slot=s;filter='';overrides={};restore();remember();setup()}
   };
   q('#mr-kind').onchange=e=>{filter=e.target.value;overrides={};rows()};
   q('#mr-fetch').onclick=()=>fetchMarket();
@@ -145,6 +167,7 @@
   root.oninput=({target:el})=>{
    if(el.id==='mr-from')start=el.value;
    if(el.id==='mr-to')target=el.value;
+   if(el.id==='mr-from'||el.id==='mr-to')remember();
    if(el.dataset.price!=null){overrides[el.dataset.price]=el.value;el.classList.add('edited')}
    result();
   };
