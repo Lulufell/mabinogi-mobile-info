@@ -19,6 +19,20 @@
   }catch{state.error='서버 시세를 확인하지 못했습니다. 잠시 후 다시 시도해주세요.';state.nextRefresh=Date.now()/1000+30;}finally{state.busy=false;flight=null;}})();return flight;
  }
  window.esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));window.renderMobiKeyPanel=()=>{};
+ window.showMarketQuote=(snapshot,time,status,button)=>{
+  const at=snapshot.updatedAt?new Date(snapshot.updatedAt*1000):null;
+  const day=at&&at.toDateString()!==new Date().toDateString()?at.toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+' ':'';
+  time.textContent=at?'서버 시세 조회 · '+day+at.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' 갱신':'서버 시세 조회 · 갱신 전';
+  const error=snapshot.error||snapshot.serverError||'';
+  const partial=error.startsWith('일부 품목');
+  const code=error.match(/HTTP \d{3}/)?.[0];
+  const message=!error?'':partial?'일부 품목 시세 없음':'갱신 실패'+(code?' ('+code.slice(5)+')':'')+(at?' · 이전 시세 사용':' · 시세 없음');
+  if(status.textContent!==message)status.textContent=message;
+  status.title=error;
+  const remain=Math.max(0,Math.ceil(snapshot.nextRefresh-Date.now()/1000));
+  button.disabled=!!snapshot.busy||remain>0;
+  button.textContent=snapshot.busy?'조회 중…':remain?`새로고침 · ${Math.floor(remain/60)}:${String(remain%60).padStart(2,'0')}`:'↻ 새로고침';
+ };
  window.bridgeFetch=async(path,data)=>{
   if(path.endsWith('/settings')){for(const k of ['series','category','sale','exclude'])if(k in data)preferences[k]=data[k];save('-preferences',preferences);}
   else await update();return structuredClone(state);

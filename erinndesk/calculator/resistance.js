@@ -83,9 +83,9 @@
   document.querySelector('#view').innerHTML=`<section id="resist"><div class="page-head"><div><h1>마도저항 계산기</h1><p class="muted">목표 마도저항까지 가장 저렴한 감정 순서를 확인하세요.</p></div></div>
   <div class="mr-panel"><div class="mr-slots">${slots.map(s=>`<button data-slot="${s}">${s}</button>`).join('')}</div>
   <div class="mr-fields"><label>사용할 장비<select id="mr-kind"></select></label><label>현재 마도저항<input type="number" min="0" id="mr-from" value="${start}"></label><label>목표 마도저항<input type="number" min="0" id="mr-to" value="${target}"></label></div></div>
-  <div class="mr-grid"><section class="mr-panel"><div class="mr-head"><h3>장비 가격</h3><button id="mr-fetch">시세 새로고침</button></div><small id="mr-status"></small><div id="mr-prices"></div><div class="mr-head"><small>개당 가격을 직접 수정할 수 있어요.</small><button id="mr-reset">시세로 복원</button></div></section>
+  <div class="mr-grid"><section class="mr-panel"><div class="mr-head mr-quote"><h3>장비 가격</h3><div class="quote-tools"><span class="quote-info"><span id="mr-time"></span><span id="mr-status" role="status"></span></span><button id="mr-fetch" disabled>조회 중…</button></div></div><div id="mr-prices"></div><div class="mr-head"><small>개당 가격을 직접 수정할 수 있어요.</small><button id="mr-reset">시세로 복원</button></div></section>
   <section class="mr-panel" id="mr-result" aria-live="polite"></section></div>
-  <p class="mr-note">최저가 기준으로 수량 제한 없이 계산합니다. 매물이 없는 계열은 가격을 직접 입력하면 포함됩니다.<br>무기는 다른 부위의 2배, 혹한은 표 기준 추정치입니다. 계열별 상한을 넘는 증가분은 제외합니다.</p></section>`;
+  <p class="mr-note">최저가 기준으로 수량 제한 없이 계산합니다. 매물이 없는 계열은 가격을 직접 입력하면 포함됩니다.<br>무기의 마도저항은 다른 부위의 2배입니다. 각 장비로는 해당 계열의 상한까지만 올릴 수 있습니다.</p></section>`;
   const root=document.querySelector('#resist'),q=s=>root.querySelector(s);
   let items,timer;
   function result(){
@@ -116,19 +116,24 @@
    q('#mr-kind').value=filter;q('#mr-kind').disabled=!kinds.length;
    rows();
   }
+  let loading=false;
+  function quote(){
+   window.showMarketQuote(market,q('#mr-time'),q('#mr-status'),q('#mr-fetch'));
+   if(loading)q('#mr-fetch').disabled=true;
+  }
   async function fetchMarket(){
    if(serial!==id||!root.isConnected)return;
    clearTimeout(timer);
-   q('#mr-fetch').disabled=true;
+   loading=true; q('#mr-fetch').disabled=true;
    try{
     const next=await window.bridgeFetch('/market');
     if(serial!==id||!root.isConnected)return;
     market=next;
-    q('#mr-status').textContent=next.busy?'시세 조회 중…':next.error||(next.updatedAt?'거래소 최저가 · '+new Date(next.updatedAt*1000).toLocaleTimeString('ko-KR'):'저장된 시세가 없습니다.');
+    quote();
     timer=setTimeout(fetchMarket,Math.max(10000,next.nextRefresh*1000-Date.now()+500));
     rows();
-   }catch(e){q('#mr-status').textContent=e.message}
-   q('#mr-fetch').disabled=false;
+   }catch(e){market={...market,error:e.message};timer=setTimeout(fetchMarket,30000)}
+   finally{loading=false;quote()}
   }
   root.onclick=e=>{
    const s=e.target.dataset.slot;
@@ -144,6 +149,7 @@
    result();
   };
   setup();fetchMarket();
-  return ()=>{serial++;clearTimeout(timer)};
+  const clock=setInterval(quote,1000);
+  return ()=>{serial++;clearTimeout(timer);clearInterval(clock)};
  };
 })();

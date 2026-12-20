@@ -52,3 +52,22 @@ html[data-theme=dark] #resist{--accent:#e4c485;--tint:#332e24}
  #resist .mr-step{flex-wrap:wrap}
  #resist .mr-growth div{grid-template-columns:1fr;gap:0}
 }
+/* Shared quote timestamp and failure line beside the refresh control. */
+#marketCostPage .section-heading .tools,#resist .quote-tools{display:flex;align-items:center;gap:12px;justify-content:flex-end;flex-wrap:nowrap}
+#resist .mr-quote{flex-wrap:wrap}
+#resist .quote-tools{margin-left:auto}
+#marketCostPage .quote-info,#resist .quote-info{display:grid;gap:3px;text-align:right;font-size:12px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.quote-info [role=status]{color:#ae2929;font-weight:600}
+html[data-theme=dark] .quote-info [role=status]{color:#ff9292}
+.quote-info [role=status]:empty{display:none}
+#resist #mr-fetch{width:138px;white-space:nowrap;padding:8px 5px;font-variant-numeric:tabular-nums}
+#resist #mr-fetch:disabled{opacity:.65;cursor:default}
+@media(max-width:650px){
+ #marketCostPage .section-heading .tools,#resist .quote-tools{width:100%;gap:6px;justify-content:space-between}
+ #marketCostPage .quote-info,#resist .quote-info{text-align:left;font-size:11px}
+ #marketCostPage #marketRefresh,#resist #mr-fetch{width:115px;min-width:115px;flex:0 0 115px;font-size:12px;padding:8px 2px}
+}
+@media(max-width:390px){
+ #marketCostPage .quote-info,#resist .quote-info{font-size:10px}
+ #marketCostPage #marketRefresh,#resist #mr-fetch{min-width:98px;flex-basis:98px;font-size:11px}
+}
