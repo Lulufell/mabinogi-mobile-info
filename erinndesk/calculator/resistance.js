@@ -16,7 +16,7 @@
    rules.forEach(([,first,step,cap],i)=>{
     const price=prices[i];
     if(!Number.isSafeInteger(price)||price<=0)return;
-    const next=n===0?first*factor:Math.min(n+step*factor,cap*factor);
+    const next=n<first*factor?first*factor:Math.min(n+step*factor,cap*factor);
     if(next<=n)return;
     const cost=path.cost+price,count=path.count+1,old=paths[next];
     if(!old||cost<old.cost||cost===old.cost&&count<old.count)paths[next]={cost,count,prev:n,i};
